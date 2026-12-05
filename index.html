@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find your TechSquarers course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5ff;--ink:#14213d;--muted:#52608a;--card:#fff;--line:#d3dbf5;--accent:#2f4bff;--on-accent:#fff;--pop:#ffc933;--on-pop:#14213d;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1530;--ink:#eef1ff;--muted:#a3afd8;--card:#18214a;--line:#2c3866;--accent:#7b8cff;--on-accent:#0e1530}}
+:root[data-theme="dark"]{--bg:#0e1530;--ink:#eef1ff;--muted:#a3afd8;--card:#18214a;--line:#2c3866;--accent:#7b8cff;--on-accent:#0e1530}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 20px 48px}
+h1,h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1;margin:0 0 14px}
+h1{font-size:clamp(38px,11vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(26px,7vw,32px);font-weight:600}
+p{margin:0 0 16px;color:var(--muted)}
+.brand{font-weight:700;margin-bottom:28px;color:var(--ink)}
+.brand span{background:var(--pop);color:var(--on-pop);padding:2px 8px;border-radius:6px}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.go,.link{display:inline-block;background:var(--accent);color:var(--on-accent);border:0;border-radius:14px;padding:15px 26px;font-weight:700;text-decoration:none}
+.ghost{background:none;border:2px solid var(--line);color:var(--ink);border-radius:14px;padding:13px 22px;font-weight:600;margin-left:8px}
+.bar{display:flex;gap:6px;margin-bottom:26px}
+.bar i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.bar i.on{background:var(--accent)}
+.count{color:var(--muted);font-size:15px;margin-bottom:8px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;transition:transform .12s,border-color .12s}
+.opt:hover{border-color:var(--accent)}
+.opt.pick{border-color:var(--accent);background:var(--accent);color:var(--on-accent);transform:scale(.98)}
+.big{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:clamp(34px,10vw,48px);font-weight:800;line-height:1.05;margin:6px 0 14px}
+.tag{display:inline-block;background:var(--pop);color:var(--on-pop);font-weight:700;padding:4px 12px;border-radius:99px;font-size:15px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin:18px 0}
+.box b{color:var(--ink)}
+.box p{margin:6px 0 0}
+.also{margin:22px 0 26px}
+.also div{padding:10px 0;border-top:1px solid var(--line)}
+.also div:first-of-type{border-top:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.opt{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><span>Tech</span>Squarers</div>
+
+<section id="start">
+<h1>Not sure which course to pick?</h1>
+<p>Answer 8 quick questions about what you enjoy. We’ll suggest the course that fits you best. There are no wrong answers and it takes about two minutes.</p>
+<button class="go" id="begin">Start the quiz</button>
+</section>
+
+<section id="quiz" hidden>
+<div class="bar" id="bar"></div>
+<div class="count" id="count"></div>
+<h2 id="q"></h2>
+<div id="opts"></div>
+</section>
+
+<section id="result" hidden>
+<span class="tag">Your best match</span>
+<div class="big" id="rname"></div>
+<p id="rdesc"></p>
+<div class="box"><b>Your first project</b><p id="rproj"></p></div>
+<div class="also"><b>Also worth a look</b><div id="alt"></div></div>
+<a class="link" href="https://forms.gle/SGqz18EVAkGUdGY3A" target="_blank" rel="noopener">Register for this course</a>
+<button class="ghost" id="again">Play again</button>
+</section>
+</main>
+
+<script>
+var C={
+cm:["Coding & Mathematics","Learn the logic behind all software: how to think in code and solve problems step by step.","Build a calculator and a number-guessing game."],
+fe:["Frontend Engineering","Build the parts of websites and apps that people see and tap.","Code your own portfolio website."],
+be:["Backend Engineering","Build the hidden engine behind apps: data, logins and the rules that make things work.","Build a simple API that stores and returns student records."],
+fs:["Full-Stack Engineering","Do both sides: the screen people see and the engine behind it.","Build a complete web app, like a to-do list with user accounts."],
+mob:["Mobile App Development","Make apps that live on people’s phones.","Build a phone app that tracks your daily spending."],
+ai:["AI Engineering","Teach computers to learn from data, spot patterns and make predictions.","Train a small model that sorts messages as spam or not spam."],
+pe:["Prompt Engineering & Generative AI","Get the best out of AI tools to write, design and solve problems fast.","Create an AI assistant that helps students plan their study week."],
+da:["Data Analytics","Turn raw numbers into clear answers and charts that help people decide.","Analyse a real dataset and present your findings in a dashboard."],
+cy:["Cybersecurity","Learn how attacks work so you can protect people, apps and networks.","Spot a phishing message and secure a practice website."],
+cl:["Cloud Computing & DevOps","Put apps online and keep them fast, safe and always running.","Deploy a website to the cloud so anyone can visit it."],
+ux:["UI/UX & Product Design","Design apps that are easy, clear and enjoyable to use.","Design the screens of a mobile app in Figma."],
+gd:["Graphic Design & Branding","Create logos, posters and brand looks that people remember.","Design a logo and a full brand kit for a business."],
+vc:["Videography & Content Creation","Shoot, edit and tell stories that people want to watch and share.","Film and edit a short video about campus life."],
+an:["3D Design, Animation & Motion Graphics","Bring characters, objects and ideas to life with movement.","Animate a logo and model a simple 3D object."],
+pm:["Product Management","Decide what to build, for whom, and guide a team to deliver it.","Plan a new app idea from the problem to the first release."]
+};
+var Q=[
+["It’s a free Saturday. What sounds best?",[["Make a poster or logo for a friend’s event","gd ux an"],["Film and edit a short video","vc an gd"],["Work out a tricky puzzle or maths problem","cm ai da"],["Take an app apart to see how it works","be cy fe"]]],
+["Your school portal keeps crashing. What do you do?",[["Redesign it so it’s easier to use","ux fe pm"],["Hunt for the bug in the code behind it","be cm fs"],["Check whether someone is attacking it","cy cl"],["Study the usage numbers to find out why","da pm cl"]]],
+["Which would you most like to build?",[["A phone app people use every day","mob fs fe"],["A chatbot that answers questions","ai pe be"],["A dashboard that shows trends","da ai pm"],["An animated game character or world","an vc gd"]]],
+["In a group project, you naturally…",[["Plan who does what and keep us on track","pm ux cl"],["Make everything look great","gd ux fe"],["Take on the hard technical part","be fs cm"],["Come up with ideas and test them with AI tools","pe ai pm"]]],
+["Which feels most satisfying?",[["Seeing a page I coded appear on screen","fe fs mob"],["Keeping a system running with no downtime","cl be cy"],["Catching a hacker’s trick","cy cl"],["Finding a hidden pattern in data","da ai cm"]]],
+["You see a great advert. What do you notice first?",[["The colours, fonts and layout","gd ux"],["The camera work and editing","vc an"],["The idea and who it’s aimed at","pm pe"],["How smoothly it would work on a phone","mob fe fs"]]],
+["How do you feel about maths?",[["I love it","cm ai da"],["It’s fine when it has a purpose","be cl cy"],["I prefer words and ideas","pe pm ux"],["I prefer pictures and visuals","gd an vc"]]],
+["Pick a superpower.",[["Talk to machines in plain English and they obey","pe ai"],["Make anything look beautiful","gd an ux"],["Protect everyone from hackers","cy"],["Build anything from nothing","fs be mob"]]]
+];
+var i=0,score={};
+function $(id){return document.getElementById(id)}
+function show(id){["start","quiz","result"].forEach(function(s){$(s).hidden=s!==id});window.scrollTo(0,0)}
+function ask(){
+  var q=Q[i];
+  $("count").textContent="Question "+(i+1)+" of "+Q.length;
+  $("bar").innerHTML=Q.map(function(_,n){return '<i class="'+(n<=i?"on":"")+'"></i>'}).join("");
+  $("q").textContent=q[0];
+  var box=$("opts");box.innerHTML="";
+  q[1].forEach(function(o){
+    var b=document.createElement("button");b.className="opt";b.textContent=o[0];
+    b.onclick=function(){
+      b.classList.add("pick");
+      o[1].split(" ").forEach(function(k){score[k]=(score[k]||0)+1});
+      setTimeout(function(){i++;i<Q.length?ask():finish()},300);
+    };
+    box.appendChild(b);
+  });
+}
+function finish(){
+  var order=Object.keys(C).sort(function(a,b){return (score[b]||0)-(score[a]||0)});
+  var t=C[order[0]];
+  $("rname").textContent=t[0];$("rdesc").textContent=t[1];$("rproj").textContent=t[2];
+  $("alt").innerHTML="";
+  order.slice(1,3).forEach(function(k){
+    var d=document.createElement("div");
+    d.innerHTML="<b></b><br><span style='color:var(--muted)'></span>";
+    d.firstChild.textContent=C[k][0];d.lastChild.textContent=C[k][1];
+    $("alt").appendChild(d);
+  });
+  show("result");
+}
+$("begin").onclick=function(){i=0;score={};show("quiz");ask()};
+$("again").onclick=function(){i=0;score={};show("start")};
+</script>
+</body>
+</html>
